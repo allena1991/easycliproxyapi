@@ -18,6 +18,7 @@ import codexIcon from '../assets/icons/codex.svg';
 import geminiIcon from '../assets/icons/gemini.svg';
 import grokIcon from '../assets/icons/grok.svg';
 import kimiIcon from '../assets/icons/kimi-light.svg';
+import kiroIcon from '../assets/icons/kiro.svg';
 import vertexIcon from '../assets/icons/vertex.svg';
 import {
   formatDate,
@@ -73,11 +74,20 @@ const providerIcons: Record<string, string> = {
   codex: codexIcon,
   gemini: geminiIcon,
   kimi: kimiIcon,
+  kiro: kiroIcon,
   vertex: vertexIcon,
   xai: grokIcon,
 };
 
+/**
+ * Kiro credentials keep the identity provider (Google, AWS, IdC) in `provider`, so the credential
+ * type is what identifies them.
+ */
+const isKiroAuthFile = (file: AuthFile) =>
+  readString(file, 'type', 'account_type').toLowerCase() === 'kiro';
+
 const providerName = (file: AuthFile) => {
+  if (isKiroAuthFile(file)) return 'Kiro';
   const value = readString(file, 'provider', 'type', 'account_type').toLowerCase();
   if (value === 'anthropic') return 'Claude';
   if (value === 'anti-gravity') return 'Antigravity';
@@ -86,6 +96,7 @@ const providerName = (file: AuthFile) => {
 };
 
 const providerKey = (file: AuthFile) => {
+  if (isKiroAuthFile(file)) return 'kiro';
   const value = readString(file, 'provider', 'type', 'account_type').toLowerCase();
   return value === 'anthropic' ? 'claude' : value === 'anti-gravity' ? 'antigravity' : value;
 };

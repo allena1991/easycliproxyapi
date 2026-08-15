@@ -2804,6 +2804,80 @@ textarea:focus-visible {
   line-height: var(--line-height-body);
 }
 
+.kiro-panel .provider-title-row {
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+}
+
+.kiro-credential-list {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kiro-credential-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--theme-e2ddd3);
+  border-radius: 8px;
+  background: var(--theme-f8f5ef);
+}
+
+.kiro-credential-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.kiro-credential-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kiro-credential-title strong {
+  overflow: hidden;
+  color: var(--theme-2d2a26);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kiro-credential-main > span,
+.kiro-credential-meta span {
+  overflow: hidden;
+  color: var(--theme-7a746c);
+  font-size: var(--font-size-label);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kiro-credential-meta {
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+  min-width: 0;
+}
+
+.kiro-credential-warning {
+  display: block;
+  margin-top: 4px;
+  word-break: break-all;
+}
+
+@container workspace (max-width: 720px) {
+  .kiro-credential-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kiro-credential-meta {
+    justify-items: start;
+  }
+}
+
 .oauth-auth-url-box {
   display: grid;
   gap: 8px;

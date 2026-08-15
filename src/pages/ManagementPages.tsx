@@ -26,6 +26,7 @@ import {
   shouldShowOAuthLoginStatus,
 } from '../services/oauthLoginState';
 import { AuthFileManagementPage } from './AuthFileManagementPage';
+import { KiroImportPanel } from './KiroImportPanel';
 import { QuotaPage } from './QuotaPage';
 
 type OAuthProviderId = 'codex' | 'claude' | 'antigravity' | 'kimi' | 'xai';
@@ -592,6 +593,7 @@ export function OAuthLoginPage() {
             </section>
           );
         })}
+        <KiroImportPanel />
       </div>
     </section>
   );

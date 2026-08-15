@@ -9,6 +9,7 @@ mod codex_sessions;
 mod configuration_watcher;
 mod core_config;
 mod core_runtime;
+mod kiro;
 mod management_api;
 mod oauth_browser;
 mod provider_health;
@@ -20,7 +21,7 @@ mod usage;
 use configuration_watcher::nearest_existing_watch_directory;
 use management_api::{
     management_authorization, management_endpoint, management_http_client, read_management_text,
-    read_management_value,
+    read_management_value, upload_auth_file_bytes,
 };
 use oauth_browser::*;
 #[cfg(test)]
@@ -36,6 +37,7 @@ use core_config::*;
 use core_runtime::*;
 use flate2::read::GzDecoder;
 use futures_util::StreamExt;
+use kiro::*;
 #[cfg(target_os = "macos")]
 use objc2::MainThreadMarker;
 #[cfg(target_os = "macos")]
@@ -1999,6 +2001,8 @@ fn main() {
             provider_health::provider_health_probe,
             management_api::upload_auth_file,
             management_api::open_auth_files_directory,
+            kiro::detect_kiro_credentials,
+            kiro::import_kiro_credential,
             set_core_plugins_enabled,
             set_core_routing_strategy,
             set_core_proxy_url,

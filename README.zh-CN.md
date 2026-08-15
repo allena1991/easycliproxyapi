@@ -53,6 +53,12 @@ OAuth 页面集中管理支持的浏览器授权登录：
 
 EasyCLIProxyAPI 会自动打开浏览器授权页面；当浏览器无法自动跳转回来时，也支持手动完成回调流程。
 
+同一页面还可以导入 **Kiro** 凭证。Kiro 没有自定义接口地址的设置，无法作为客户端接入本地代理，
+因此它以上游供应商的身份加入：先在 Kiro IDE 中登录或执行 `kiro-cli login`，随后本应用会读取 Kiro
+写入 AWS SSO 共享缓存的凭证（`~/.aws/sso/cache/kiro-auth-token.json`，以及 IAM Identity Center
+账号所需的设备注册信息），整理成内核的认证文件格式后交给内核，由内核负责后续刷新。
+真正对外提供 Kiro 模型需要内核自身包含 Kiro 供应商；如果当前内核不包含，页面会直接提示，而不会静默导入。
+
 ### API 接入与 Provider 聚合
 
 ![API 接入与 Provider 聚合](docs/screenshots/zh-CN/3.png)

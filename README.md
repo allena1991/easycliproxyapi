@@ -56,6 +56,14 @@ The OAuth page centralizes browser-based authorization for supported providers:
 EasyCLIProxyAPI opens the authorization page in the browser and supports completing the callback
 flow when an automatic redirect is unavailable.
 
+The same page can also import a **Kiro** credential. Kiro exposes no setting for a custom endpoint,
+so it cannot be pointed at the local proxy as a client; it joins as an upstream provider instead.
+Sign in once through the Kiro IDE or with `kiro-cli login`, and the credential that Kiro stores in
+the shared AWS SSO cache (`~/.aws/sso/cache/kiro-auth-token.json`, plus the device registration used
+by IAM Identity Center accounts) is normalized and handed to the core, which then keeps it refreshed.
+Serving those credentials requires a core build that ships the Kiro provider; when the installed
+core does not, the page says so instead of importing silently.
+
 ### API provider aggregation
 
 ![API provider aggregation](docs/screenshots/en/3.png)
