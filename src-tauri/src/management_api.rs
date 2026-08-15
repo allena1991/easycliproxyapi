@@ -104,18 +104,27 @@ pub(crate) async fn upload_auth_file(
     name: String,
     data: Vec<u8>,
 ) -> Result<serde_json::Value, String> {
+    let config = gui_config_state.snapshot()?;
+    upload_auth_file_bytes(&config, &name, data).await
+}
+
+/// Stores an auth file through the management API so the core validates it and hot-reloads.
+pub(crate) async fn upload_auth_file_bytes(
+    config: &GuiConfigFile,
+    name: &str,
+    data: Vec<u8>,
+) -> Result<serde_json::Value, String> {
     let name = name.trim().to_string();
     if name.is_empty() || !name.to_ascii_lowercase().ends_with(".json") {
         return Err("认证文件名必须以 .json 结尾".to_string());
     }
 
-    let config = gui_config_state.snapshot()?;
     let client = management_http_client()?;
     let mut query = HashMap::new();
     query.insert("name".to_string(), name);
     let response = client
-        .post(management_endpoint(&config, "auth-files")?)
-        .header("Authorization", management_authorization(&config)?)
+        .post(management_endpoint(config, "auth-files")?)
+        .header("Authorization", management_authorization(config)?)
         .query(&query)
         .header("Content-Type", "application/json")
         .body(data)
